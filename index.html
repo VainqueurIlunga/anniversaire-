@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Carte d'anniversaire numérique élégante, moderne et festive." />
+    <meta property="og:title" content="Joyeux Anniversaire !" />
+    <meta property="og:description" content="Une carte d'anniversaire numérique pleine de douceur, de lumière et d'émotion." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://example.com/assets/svg/cake.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Joyeux Anniversaire</title>
+    <link rel="icon" type="image/svg+xml" href="assets/svg/cake.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="confetti-layer" id="confettiLayer"></div>
+    <div class="fireworks-layer" id="fireworksLayer"></div>
+
+    <header class="topbar">
+      <button class="icon-button" id="themeToggle" aria-label="Basculer le mode sombre">
+        <span>🌙</span>
+      </button>
+    </header>
+
+    <main class="hero">
+      <section class="hero-copy">
+        <p class="eyebrow">Carte numérique premium</p>
+        <h1 id="birthdayTitle">🎉 Joyeux Anniversaire Victorya 🎂</h1>
+        <p class="subtitle">Une journée spéciale, un souvenir lumineux.</p>
+      </section>
+
+      <section class="card">
+        <div class="illustrations">
+          <img src="assets/svg/cake.svg" alt="Gâteau d'anniversaire" class="float-art cake" />
+          <img src="assets/svg/balloon.svg" alt="Ballon" class="float-art balloon balloon-left" />
+          <img src="assets/svg/balloon.svg" alt="Ballon" class="float-art balloon balloon-right" />
+          <img src="assets/svg/star.svg" alt="Étoile" class="float-art star star-one" />
+          <img src="assets/svg/star.svg" alt="Étoile" class="float-art star star-two" />
+        </div>
+
+        <div class="upload-controls">
+          <label class="upload-button">
+            <span>📷 Choisir une photo</span>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+          </label>
+          <label class="upload-button">
+            <span>🎼 Choisir une musique MP3</span>
+            <input type="file" id="musicInput" accept="happy.mp3" hidden />
+          </label>
+        </div>
+
+        <div class="photo-zone">
+          <img
+            id="personPhoto"
+            src="photo6.jpg"
+            alt="Photo de la personne fêtant son anniversaire"
+            onerror="this.onerror=null; this.src='assets/svg/profile-photo.svg';"
+          />
+          <div class="photo-caption">
+            <h2>Une journée à célébrer avec éclat</h2>
+            <p>Prends un moment pour savourer cette belle étape de la vie.</p>
+          </div>
+        </div>
+
+        <p class="upload-status" id="musicStatus">Musique actuelle : Happy Birthday</p>
+
+        <div class="message-card">
+          <p>
+            Que cette nouvelle année de ta vie soit remplie de bonheur, de santé, de réussite et de bénédictions. Que chacun de tes rêves trouve son chemin vers la réalité. Passe une merveilleuse journée entourée de ceux qui t'aiment. Joyeux anniversaire Victorya!
+          </p>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="musicToggle">
+            <span class="icon">🎵</span>
+            <span id="musicLabel">Jouer</span>
+          </button>
+          <button class="secondary-button" id="confettiButton">🎉 Relancer les confettis</button>
+        </div>
+
+        <div class="music-panel" aria-live="polite">
+          <div class="music-head">
+            <span class="music-icon">🎶</span>
+            <span>Joyeux anniversaire</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="time" id="timeLabel">00:00</span>
+          </div>
+        </div>
+
+        <div class="countdown">
+          <p>La fête a commencé depuis</p>
+          <strong id="elapsedTime">00:00:00</strong>
+        </div>
+      </section>
+
+      <section class="memory-page">
+        <div class="memory-intro">
+          <p class="eyebrow">Souvenirs & émotions</p>
+          <h2>Quelques moments qui racontent ta beauté</h2>
+          <p>
+            Cette journée n’est pas seulement un anniversaire, c’est un hommage à tout ce que tu représentes pour les gens qui t’aiment.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="photo1.jpeg" alt="Souvenir 1" onerror="this.onerror=null; this.src='assets/svg/profile-photo.svg';" />
+            <figcaption>Un sourire qui illumine chaque moment</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="photo2.jpeg" alt="Souvenir 2" />
+            <figcaption> une beauté naturelle</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="photo3.jpg" alt="Souvenir 3" />
+            <figcaption>Des rêves portés par l’espoir</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="photo4.jpg" alt="Souvenir 4" />
+            <figcaption>l'étoile pour guider chaque pas</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="photo5.jpg" alt="Souvenir 5" />
+            <figcaption>Une année pleine de lumière et de joie</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="photo6.jpg" alt="Souvenir 6" />
+            <figcaption>Le bonheur qui revient toujours en douceur</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Fait avec ❤️ spécialement pour toi.</p>
+      <p>.</p>
+    </footer>
+
+    <audio id="birthdayAudio" preload="auto" loop autoplay>
+      <source src="happy.mp3" type="audio/mpeg" />
+      Votre navigateur ne prend pas en charge l’élément audio.
+    </audio>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Fermer la vue agrandie">✕</button>
+      <img id="lightboxImage" alt="Vue agrandie" />
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
